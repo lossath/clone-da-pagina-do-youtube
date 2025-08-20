@@ -1,0 +1,224 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cabin:wght@400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:wght@300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Teko:wght@300..700&display=swap');
+
+body{
+    font-family: "Roboto", sans-serif;
+    background-color: rgba(249, 249, 249, 1);
+}
+
+p{
+    color: rgba(81, 81, 81, 1);
+}
+
+
+/* Container principal do header */
+.header {
+    display: flex;
+    justify-content: space-between; /* Distribui o espaço entre os lados esquerdo, centro e direito */
+    align-items: center; /* Alinha os itens verticalmente no centro */
+    height: 60px;
+    padding: 0 16px;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd; /* Uma linha sutil na parte inferior */
+}
+
+/* --- Seção Esquerda --- */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* Espaço entre o ícone do menu e o logo */
+}
+
+.menu-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.youtube-logo {
+    height: 20px;
+}
+
+/* --- Seção Central (Barra de Pesquisa) --- */
+.header-center {
+    flex: 1; /* Faz com que esta seção ocupe o espaço restante */
+    max-width: 600px;
+    display: flex; /* Adiciona Flexbox para alinhar a barra e o botão */
+    justify-content: center; /* Centraliza a barra de pesquisa */
+}
+
+.search-bar {
+    display: flex;
+    border: 1px solid #ccc;
+    border-radius: 40px; /* Borda arredondada */
+    overflow: hidden; /* Garante que o input e o botão fiquem dentro da borda */
+}
+
+.search-input {
+    border: none;
+    padding: 8px 16px;
+    width: 100%;
+}
+
+.search-button {
+    background-color: #f8f8f8;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+    border-left: 1px solid #ccc;
+}
+
+/* --- Seção Direita --- */
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px; /* Espaço entre os ícones */
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%; /* Faz a imagem ser redonda */
+}
+
+/* Container principal da página de vídeo */
+.video-page-container {
+    display: flex;
+    gap: 24px;
+    padding: 20px;
+    background-color: #f9f9f9;
+}
+
+/* --- COLUNA ESQUERDA: Conteúdo Principal do Vídeo --- */
+.video-main-content {
+    flex-grow: 1; /* Ocupa todo o espaço restante */
+    max-width: 900px; /* Evita que o player fique absurdamente grande em monitores largos */
+}
+
+/* Player de vídeo */
+.video-player-container {
+    padding-top: 56.25%; /* 16:9 aspect ratio */
+    position: relative;
+}
+
+.video-player {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+}
+
+/* Título e botões de ação */
+.video-info-header {
+    margin-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permite que os botões quebrem para a próxima linha em telas menores */
+}
+
+.video-title {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 100%;
+    color: rgba(0, 0, 0, 1);
+}
+
+.video-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    background-color: #f2f2f2;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background-color: #ddd;
+    margin: 16px 0;
+}
+
+/* Detalhes do canal e descrição */
+.channel-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.channel-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+}
+
+.channel-details {
+    flex-grow: 1;
+}
+
+.channel-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.subscribe-btn {
+    background-color: #c00;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 2px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* --- COLUNA DIREITA: Vídeos Sugeridos --- */
+.video-suggestions-container {
+    flex-basis: 360px; /* Largura fixa para a coluna de sugestões */
+    flex-shrink: 0; /* Impede que esta coluna diminua */
+    display: flex;
+    flex-direction: column; /* Organiza os cards verticalmente */
+    gap: 8px;
+}
+
+/* Cards de vídeo sugeridos */
+.suggested-video-card {
+    display: flex;
+    gap: 8px;
+    text-decoration: none;
+    color: #030303;
+    align-items: center;
+}
+
+.suggested-thumbnail {
+    width: 168px; /* Largura fixa da miniatura */
+    height: 94px; /* Altura fixa para manter o aspecto */
+    border-radius: 8px;
+}
+
+.suggested-details {
+    flex: 1;
+    
+}
